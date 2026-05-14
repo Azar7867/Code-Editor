@@ -1,0 +1,117 @@
+.editor-container {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  line-height: 1.625;
+  background-color: var(--editor-bg);
+  color: var(--editor-text);
+  tab-size: 2;
+}
+
+.editor-textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  background-color: transparent;
+  padding: 1rem;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  /* Prevent iOS auto-zoom (needs min 16px) */
+  font-size: max(14px, 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* On larger screens, keep the smaller code font */
+@media (min-width: 768px) {
+  .editor-textarea {
+    font-size: 14px;
+  }
+}
+
+.editor-line-numbers {
+  user-select: none;
+  text-align: right;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  background-color: rgba(17, 17, 24, 0.5);
+  border-right-width: 1px;
+  border-color: var(--border);
+  color: var(--text-muted);
+  min-width: 2.25rem;
+  font-size: 12px;
+}
+
+@media (min-width: 768px) {
+  .editor-line-numbers {
+    min-width: 3.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    font-size: inherit;
+  }
+}
+
+.editor-line-number {
+  cursor: pointer;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.editor-line-number:hover {
+  color: var(--text-primary);
+}
+
+.editor-line-number.active {
+  color: var(--accent-cyan);
+}
+
+/* Diff Viewer Styles */
+.diff-removed {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-left-width: 4px;
+  border-color: var(--error);
+  position: relative;
+}
+.diff-added {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-left-width: 4px;
+  border-color: var(--success);
+  position: relative;
+}
+
+/* Sync Scroll */
+.sync-scroll-container {
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  height: 100%;
+}
+
+.sync-scroll-content {
+  overflow: auto;
+  flex: 1 1 0%;
+}
+
+/* Resizer handle between panes */
+.resizer-handle {
+  width: 0.25rem;
+  background-color: var(--border);
+  cursor: col-resize;
+  z-index: 10;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.resizer-handle:hover {
+  background-color: rgba(0, 217, 255, 0.5);
+}
+
+.resizer-handle:active {
+  background-color: var(--accent-cyan);
+}
